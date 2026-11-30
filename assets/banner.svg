@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Vinicius de Santana Rodrigues, desenvolvedor backend Java">
+  <defs>
+    <radialGradient id="glow" cx="78%" cy="50%" r="45%">
+      <stop offset="0" stop-color="#5382A1" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#5382A1" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .name { font: 800 54px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #EAF1F7; letter-spacing: -1.5px; }
+      .role { font: 600 24px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #EAF1F7; }
+      .sub  { font: 400 21px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #A9BED2; }
+      .tag  { font: 600 15px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #0C2B48; }
+      .lbl  { font: 500 14px "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #EAF1F7; }
+      .edge { stroke: #24486B; stroke-width: 2; fill: none; }
+      .node { fill: #123A5F; stroke: #5382A1; stroke-width: 2; }
+      .core { fill: #F89820; animation: breathe 3.2s ease-in-out infinite; transform-origin: 930px 170px; }
+      .ring { fill: none; stroke: #F89820; stroke-opacity: .35; stroke-width: 1.5; stroke-dasharray: 4 6; animation: spin 18s linear infinite; transform-origin: 930px 170px; }
+      .cursor { animation: blink 1.1s steps(1) infinite; }
+      @keyframes breathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.07); } }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      @keyframes blink { 50% { opacity: 0; } }
+      @media (prefers-reduced-motion: reduce) { .core, .ring, .cursor { animation: none; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="340" rx="18" fill="#0C2B48"/>
+  <rect width="1200" height="340" rx="18" fill="url(#glow)"/>
+
+  <!-- left: who -->
+  <text x="56" y="128" class="name">Vinicius de Santana</text>
+  <text x="56" y="186" class="name">Rodrigues</text>
+  <text x="56" y="232" class="role">Desenvolvedor backend Java em São Paulo</text>
+  <text x="56" y="264" class="sub">APIs, microsserviços e IA generativa ligada às regras de negócio</text>
+  <rect x="56" y="284" width="268" height="30" rx="6" fill="#F89820"/>
+  <text x="70" y="304" class="tag">Buscando estágio ou vaga júnior</text>
+  <rect class="cursor" x="330" y="286" width="3" height="26" fill="#F89820"/>
+
+  <!-- right: the portfolio's mesh, Java at the centre, messages travelling between services -->
+  <path id="e1" class="edge" d="M930 170 L1060 70"/>
+  <path id="e2" class="edge" d="M930 170 L1110 175"/>
+  <path id="e3" class="edge" d="M930 170 L1055 280"/>
+  <path id="e4" class="edge" d="M930 170 L800 285"/>
+  <path id="e5" class="edge" d="M930 170 L760 150"/>
+  <path id="e6" class="edge" d="M930 170 L850 55"/>
+  <path class="edge" d="M850 55 L1060 70 M1060 70 L1110 175 M1110 175 L1055 280 M1055 280 L800 285 M800 285 L760 150 M760 150 L850 55" stroke-opacity=".5"/>
+
+  <circle class="ring" cx="930" cy="170" r="52"/>
+  <circle class="core" cx="930" cy="170" r="34"/>
+  <text x="930" y="176" text-anchor="middle" class="tag">Java</text>
+
+  <g>
+    <circle class="node" cx="1060" cy="70" r="11"/><text x="1078" y="66" class="lbl">Spring Boot</text>
+    <circle class="node" cx="1110" cy="175" r="11"/><text x="1062" y="204" class="lbl">Kafka</text>
+    <circle class="node" cx="1055" cy="280" r="11"/><text x="1073" y="285" class="lbl">PostgreSQL</text>
+    <circle class="node" cx="800" cy="285" r="11"/><text x="716" y="312" class="lbl">Docker</text>
+    <circle class="node" cx="760" cy="150" r="11"/><text x="672" y="132" class="lbl">LangChain4j</text>
+    <circle class="node" cx="850" cy="55" r="11"/><text x="782" y="38" class="lbl">Quarkus</text>
+  </g>
+
+  <!-- pulses -->
+  <g fill="#F89820">
+    <circle r="5"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#e1"/></animateMotion></circle>
+    <circle r="5"><animateMotion dur="3.1s" begin="0.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e2"/></animateMotion></circle>
+    <circle r="5"><animateMotion dur="2.7s" begin="1.1s" repeatCount="indefinite"><mpath href="#e3"/></animateMotion></circle>
+    <circle r="5"><animateMotion dur="2.9s" begin="0.3s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e4"/></animateMotion></circle>
+    <circle r="5"><animateMotion dur="2.2s" begin="1.6s" repeatCount="indefinite"><mpath href="#e5"/></animateMotion></circle>
+    <circle r="5"><animateMotion dur="3.3s" begin="0.9s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#e6"/></animateMotion></circle>
+  </g>
+</svg>
