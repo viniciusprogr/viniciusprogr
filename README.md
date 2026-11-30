@@ -34,9 +34,9 @@ public record Vinicius(String foco, List<String> stack, List<String> ia) {
 |:-:|:--|:--|
 | 🩺 | **[DocMatch](https://github.com/viniciusprogr/DocMatch/tree/develop)** | Recomenda hospitais e médicos a partir de um pedido em linguagem natural. 5 microsserviços com IA. |
 | 🛒 | **[ecommerce-microservices-java](https://github.com/viniciusprogr/ecommerce-microservices-java)** | Pedidos de e-commerce com clientes, catálogo, estoque com reservas e API Gateway com JWT. |
-| 🍔 | **[FoodAI](https://github.com/viniciusprogr/RecommendedFood)** | Assistente de restaurante com Gemini que consulta o sistema via Function Calling. |
-| 🏦 | **[banking-service](https://github.com/viniciusprogr/banking-service)** | Sistema bancário em microsserviços com comunicação REST, Kafka e RabbitMQ. |
-| 🧱 | **[CleanArquitetureCrudUsuario](https://github.com/viniciusprogr/CleanArquitetureCrudUsuario)** | API REST com Clean Architecture e SOLID, coberta por testes. |
+| 🍔 | **[FoodAI](https://github.com/viniciusprogr/RecommendedFood)** | Assistente de restaurante com Gemini que chama métodos Java via Function Calling para calcular pedidos e validar entregas. |
+| 🏦 | **[banking-service](https://github.com/viniciusprogr/banking-service)** | API Quarkus de agências bancárias que valida o CNPJ num serviço externo via REST Client. |
+| 🧱 | **[CleanArquitetureCrudUsuario](https://github.com/viniciusprogr/CleanArquitetureCrudUsuario)** | API REST de usuários com Clean Architecture: casos de uso independentes do Spring e do banco. |
 
 <details>
 <summary><b>DocMatch: como funciona</b> (clique para abrir)</summary>
@@ -76,13 +76,13 @@ graph LR
 </details>
 
 <details>
-<summary><b>FoodAI: IA que consulta o sistema em vez de inventar</b></summary>
+<summary><b>FoodAI: IA que chama o código em vez de inventar</b></summary>
 <br>
 
-O Google Gemini conversa com o cliente e, via **Function Calling**, chama métodos Java da aplicação para consultar o cardápio, calcular o total e validar a entrega.
+O Google Gemini conversa com o cliente e, via **Function Calling**, chama métodos Java da aplicação para calcular o total do pedido e validar a entrega.
 
 ```
-Usuário → Gemini → LangChain4j → Spring Boot → MySQL
+Usuário → Spring Boot → LangChain4j → Gemini → @Tool em Java
 ```
 
 `Java` `Spring Boot` `LangChain4j` `Gemini API` `MySQL` `Docker`
